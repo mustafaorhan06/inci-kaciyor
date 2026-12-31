@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kekik Koyu misafir sayfası</title>
+<meta name="claude:search" content="Otel odasındaki NFC kart okutulunca açılan misafir sayfası. Wi-Fi şifresi, buradasınız işaretli otel haritası, yol tarifi, haftalık etkinlikler ve kat planı gösterir. Hotel guest page with Wi-Fi password, you-are-here map and activities.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061f27);--ink:light-dark(#08313a,#e9f6f5);--soft:light-dark(#4a6a70,#a3c3c6);--line:light-dark(#d5e3e3,#1d434c);
+--deep:light-dark(#0b5f70,#0a3a47);--pink:light-dark(#c8155c,#ff6fa3);--onpink:light-dark(#fff,#2b0014);
+--land:light-dark(#dfe6bd,#23443a);--tree:light-dark(#8fae6b,#35614c);--path:light-dark(#fffaf0,#5b7370);--sand:light-dark(#f4dca9,#6d6148);--sea:light-dark(#2fa3b3,#0c4d60);--sea2:light-dark(#0b6e85,#07303f);--roof:light-dark(#e2714a,#a34f36);--roof2:light-dark(#c95a36,#833c28);--wall:light-dark(#fff,#c5d5d2);--pool:light-dark(#5fd0dc,#1f8fa3);--shade:light-dark(#08313a33,#0006);--maplabel:light-dark(#08313a,#fff);--halo:light-dark(#fff,#08262e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,9vw,48px)}h1.no{font-family:Figtree,sans-serif;font-weight:700}h2{font-size:27px;margin-bottom:14px}p{margin:0}
+button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer;border-radius:10px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:14px 18px 22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:600}
+.top button{background:none;border:1px solid #ffffff80;padding:0 14px}
+header :focus-visible{outline-color:#fff}
+header p{font-size:17px;margin-top:6px}
+#sec{margin-top:14px;display:block;width:100%;background:#fff;color:#08313a;border:0;padding:0 12px;font-size:16px}
+.wrap{max-width:1180px;margin:auto}
+#wifi{background:var(--pink);color:var(--onpink);padding:16px 18px}
+#wifi .row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+#wifi span{display:block;font-size:14px}#wifi b{font-size:22px;line-height:1.2;overflow-wrap:anywhere;user-select:all}
+#wifi .row>div:first-child{flex:1 1 200px}#wifi button{background:var(--onpink);color:var(--pink);border:0;font-weight:700;padding:0 20px;flex:0 0 auto}
+#wifi :focus-visible{outline-color:var(--onpink)}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#wifi ol{margin:0 0 14px;padding-left:20px}#qr{width:170px;margin-bottom:8px}#qr svg{display:block;border-radius:8px}
+#harita svg{display:block;width:100%;height:auto;background:var(--land)}
+#harita text{font:700 14px Figtree,sans-serif;fill:var(--maplabel);text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.yer{cursor:pointer}
+.nabiz{transform-box:fill-box;transform-origin:center;animation:n 2s ease-out infinite}@keyframes n{from{transform:scale(.5);opacity:.7}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nabiz{animation:none;opacity:.3}}
+#tarif{padding:14px 18px;min-height:82px;border-bottom:1px solid var(--line)}#tarif b{font-size:19px;display:block}#tarif p{color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 2px}
+.chips button{flex:none;border:1px solid var(--line);background:none;padding:0 16px;font-weight:600}
+.chips [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.sec{padding:30px 18px 4px}
+.sec .chips{margin:0 -18px 8px;padding-top:0}
+.ev{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.ev time{font-weight:700;font-size:18px;align-self:start}.ev b{display:block;font-size:17px;line-height:1.3}.ev span{color:var(--soft);font-size:15px}
+.ev button{border:1px solid var(--line);background:none;padding:0 12px;font-weight:600;font-size:15px}
+.gecti{opacity:.62}.ev em{font-style:normal;font-weight:700;color:var(--pink)}
+.kat{display:grid;grid-template-columns:52px repeat(4,1fr) 52px;gap:4px;text-align:center;font-weight:600;font-size:15px}
+.kat>div{background:light-dark(#e7f0f0,#103540);min-height:54px;display:grid;place-items:center;border-radius:5px;padding:2px;line-height:1.15}
+.kat .uc{grid-row:1/4;grid-column:1;font-size:13px;background:var(--deep);color:#fff}.kat .yangin{grid-column:6;background:light-dark(#0a7a3c,#0f8a47)}
+.kat .kor{grid-row:2;grid-column:2/6;min-height:28px;background:none;color:var(--soft);font-size:14px}
+.kat .ben{background:var(--pink);color:var(--onpink);font-size:18px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}dd{font-weight:700;text-align:right}
+.not{color:var(--soft);font-size:14px;margin-top:10px}.sec a{color:inherit;font-weight:700}
+footer{padding:26px 18px;color:var(--soft);font-size:14px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:2}
+nav button{border:0;background:none;font-weight:600;font-size:15px;min-height:48px}
+section,#wifi{scroll-margin-top:8px}[hidden]{display:none!important}
+@media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 28px}#harita{grid-row:1/9}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><span id="otel"></span><button id="dil" type="button"></button></div>
+<h1 id="baslik"></h1><p id="alt"></p><select id="sec"></select></div></header>
+<div id="wifi"><div class="wrap"><div class="row"><div><span data-t="ag"></span><b id="ag"></b></div><div><span data-t="sifre"></span><b id="sifre"></b></div><button id="kopya" type="button"></button></div>
+<details><summary data-t="nasil"></summary><ol id="adim"></ol><div id="qr"></div><p data-t="qrnot" style="margin-bottom:10px"></p></details></div></div>
+<main class="wrap">
+<section id="harita">
+<svg viewBox="0 0 400 560" role="group" id="svg">
+<defs><linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sea)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
+<path d="M0 0H400V16H0z" fill="var(--path)"/><path d="M200 0V30" stroke="var(--path)" stroke-width="26"/>
+<path d="M0 396C70 380 130 396 200 392S340 378 400 394V480H0z" fill="var(--sand)"/>
+<path d="M0 452C60 434 130 462 205 448S340 432 400 450V560H0z" fill="var(--wall)" opacity=".75"/>
+<path d="M0 459C60 441 130 469 205 455S340 439 400 457V560H0z" fill="url(#su)"/>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35" fill="none"><path d="M40 500q9-6 18 0t18 0M150 530q9-6 18 0t18 0M210 492q9-6 18 0t18 0M340 535q9-6 18 0t18 0"/></g>
+<g id="agac"></g><g id="yol" stroke="var(--path)" stroke-width="10" stroke-linecap="round" fill="none"></g>
+<path d="M294 394h12v92h16v16h-44v-16h16z" fill="var(--shade)" transform="translate(4 5)"/><path d="M294 390h12v94h16v16h-44v-16h16z" fill="light-dark(#b98a5a,#84664a)"/><path d="M294 404h12M294 418h12M294 432h12M294 446h12M294 460h12M294 474h12M278 492h44" stroke="var(--shade)" stroke-width="1.5"/>
+<rect x="132" y="142" width="136" height="118" rx="14" fill="var(--path)"/>
+<path d="M160 160c26-10 54 4 78-2 22-4 22 26 12 42-10 18 4 38-20 44-30 8-70 6-80-14-8-18 14-26 6-42-4-12-8-22 4-28z" fill="var(--pool)" stroke="var(--wall)" stroke-width="4"/>
+<g id="sezlong"></g><g id="bina"></g>
+<circle cx="250" cy="332" r="29" fill="var(--shade)"/><circle cx="246" cy="327" r="29" fill="var(--path)"/><g fill="none" stroke="var(--roof)" stroke-width="4"><path d="M226 309a27 27 0 0 1 40 0M232 316a18 18 0 0 1 28 0"/></g><path d="M230 343h32l-5 8h-22z" fill="var(--roof2)"/>
+<g id="semsiye"></g><g id="rota"></g><g id="etiket"></g><g id="ben"></g></svg>
+<div class="chips" id="yerler"></div><div id="tarif" aria-live="polite"></div></section>
+<section class="sec" id="etkinlik"><h2 data-t="etk"></h2><div class="chips" id="gunler"></div><div id="liste"></div></section>
+<section class="sec" id="plan"><h2 id="katb"></h2><div class="kat" id="kat"></div><p class="not" data-t="yangin"></p></section>
+<section class="sec" id="bilgi"><h2 data-t="bilgi"></h2><dl id="dl"></dl><p style="margin-top:12px"><span data-t="ara"></span> <a id="tel"></a></p></section>
+</main>
+<footer class="wrap" data-t="ornek"></footer>
+<nav id="nav"></nav>
+<script src="veri.js"></script><script src="qrcode.js"></script>
+<script>{
+const $=i=>document.getElementById(i), T={
+ tr:{ag:'Wi-Fi ağı',sifre:'Şifre',kopya:'Kopyala',oldu:'Kopyalandı',olmadi:'Elle seçin',nasil:'Nasıl bağlanırım?',adim:['Şifreyi kopyalayın.','Telefonunuzda Ayarlar, Wi-Fi bölümünü açın.','Ağı seçip şifreyi yapıştırın.'],qrnot:'Başka bir telefonun kamerasıyla bu kodu okutun, ağa şifresiz bağlanır.',
+  burada:'Buradasınız',oda:'Oda',hos:'Hoş geldiniz',sor:'Harita için bulunduğunuz yeri seçin.',sec:'Bulunduğunuz yer',kat:(b,k)=>`${b} Blok, ${k}. kat`,nereye:'Nereye gidiyorsunuz?',nereyeAlt:'Haritadan veya listeden bir yer seçin.',buradayiz:'Zaten buradasınız.',dk:(d,m)=>`Yaklaşık ${d} dakika, ${m} metre`,asansor:'Asansörle zemin kata inin. ',
+  etk:'Etkinlikler',bugun:'Bugün',yarin:'Yarın',simdi:'Şu an sürüyor',goster:'Yol tarifi',yok:'Bu gün için etkinlik yok.',katb:k=>`${k}. kat planı`,lift:'Asan-<br>sör',stairs:'Acil<br>çıkış',kor:'Koridor',yangin:'Yangında asansörü kullanmayın, yeşil işaretli merdivenden inin.',bilgi:'Bilmeniz gerekenler',ara:'Dışarıdan arama:',ornek:'Örnek otel. Ad, saat, şifre ve telefonlar temsilîdir.',nav:['Wi-Fi','Harita','Etkinlik','Bilgi'],diger:'English',yer:'Otel alanları',harita:'Otel haritası'},
+ en:{ag:'Wi-Fi network',sifre:'Password',kopya:'Copy',oldu:'Copied',olmadi:'Select it',nasil:'How do I connect?',adim:['Copy the password.','Open Settings, then Wi-Fi on your phone.','Choose the network and paste the password.'],qrnot:'Scan this code with another phone’s camera to join without typing.',
+  burada:'You are here',oda:'Room',hos:'Welcome',sor:'Choose where you are to use the map.',sec:'Where you are',kat:(b,k)=>`Block ${b}, floor ${k}`,nereye:'Where are you going?',nereyeAlt:'Pick a place on the map or in the list.',buradayiz:'You are already here.',dk:(d,m)=>`About ${d} min, ${m} metres`,asansor:'Take the lift to the ground floor. ',
+  etk:'Activities',bugun:'Today',yarin:'Tomorrow',simdi:'On now',goster:'Directions',yok:'No activities on this day.',katb:k=>`Floor ${k} plan`,lift:'Lift',stairs:'Fire<br>exit',kor:'Corridor',yangin:'In a fire do not use the lift. Take the stairs marked in green.',bilgi:'Good to know',ara:'From outside the hotel:',ornek:'Sample hotel. Names, times, password and phone numbers are illustrative.',nav:['Wi-Fi','Map','Activities','Info'],diger:'Türkçe',yer:'Hotel areas',harita:'Hotel map'}};
+let dil; try{dil=localStorage.getItem('otel-dil')}catch{}
+if(!T[dil]) dil=/^tr/i.test(navigator.language)?'tr':'en';
+let ben=null, hedef=null, gun=0, kopT;
+const L=a=>a[dil==='tr'?0:1], N=OTEL.noktalar, Y=OTEL.yerler;
+// Sabit çizimler
+$('yol').innerHTML=OTEL.yollar.filter(y=>y[1]!=='iskele').map(([a,b])=>`<path d="M${N[a]}L${N[b]}"/>`).join('');
+$('agac').innerHTML=[[24,44,15],[52,70,12],[90,44,17],[122,68,11],[276,48,16],[312,74,12],[346,42,18],[382,70,13],[12,280,11],[390,276,11],[136,282,8],[262,284,9],[92,355,13],[40,362,12],[340,358,14],[378,350,11],[275,365,10],[126,372,9],[10,180,10],[391,190,10]].map(([x,y,r])=>`<circle cx="${x+3}" cy="${y+4}" r="${r}" fill="var(--shade)"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--tree)"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.5}" fill="#fff" opacity=".16"/>`).join('');
+$('sezlong').innerHTML=[158,178,216,236].map(x=>`<rect x="${x}" y="249" width="7" height="9" rx="2" fill="var(--wall)" stroke="var(--shade)"/>`).join('');
+const cati=(x,y,w,h)=>{const d=w>h,k=Math.min(w,h)/2,r=d?[[x+k,y+k],[x+w-k,y+k]]:[[x+k,y+k],[x+k,y+h-k]];
+ return `<rect x="${x+5}" y="${y+6}" width="${w}" height="${h}" rx="2" fill="var(--shade)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--roof)"/><path fill="var(--roof2)" d="${d?`M${x} ${y+h}L${r[0]}L${r[1]}L${x+w} ${y}V${y+h}z`:`M${x+w} ${y}L${r[0]}L${r[1]}L${x} ${y+h}H${x+w}z`}"/><path d="M${r[0]}L${r[1]}" stroke="var(--wall)" stroke-width="2"/>`};
+$('bina').innerHTML=[[28,124,64,140],[308,124,64,140],[150,28,100,58],[118,297,66,54],[28,284,64,48],[308,284,64,48],[44,396,52,26]].map(a=>cati(...a)).join('');
+$('semsiye').innerHTML=[[120,425],[150,432],[232,428],[262,424],[340,420],[368,426]].map(([x,y],i)=>`<circle cx="${x+3}" cy="${y+4}" r="8" fill="var(--shade)"/><circle cx="${x}" cy="${y}" r="8" fill="${i%2?'var(--wall)':'var(--pink)'}"/><circle cx="${x}" cy="${y}" r="1.5" fill="var(--ink)"/>`).join('');
+
+function rota(a,b){ // en kısa yol
+ const u={[a]:0},on={},q=new Set(Object.keys(N));
+ while(q.size){let k=null;for(const n of q)if(n in u&&(k===null||u[n]<u[k]))k=n;if(k===null||k===b)break;q.delete(k);
+  for(const y of OTEL.yollar){const i=y.indexOf(k);if(i<0)continue;const n=y[1-i],m=u[k]+Math.hypot(N[k][0]-N[n][0],N[k][1]-N[n][1]);if(!(n in u)||m<u[n]){u[n]=m;on[n]=k}}}
+ const s=[b];while(s[0]!==a)s.unshift(on[s[0]]);return s.map(n=>N[n]);}
+function cizRota(){
+ const t=T[dil];$('rota').innerHTML='';
+ for(const b of $('yerler').children)b.setAttribute('aria-pressed',b.dataset.y===hedef);
+ if(!hedef){$('tarif').innerHTML=`<b>${t.nereye}</b><p>${t.nereyeAlt}</p>`;return}
+ const h=Y[hedef];let s=`<b>${L(h.ad)}</b>`;
+ if(ben&&ben.kod!==hedef){
+  let p=rota(ben.oda?ben.blok:ben.yer.d,h.d);
+  if(ben.oda){const c=OTEL.bloklar[ben.blok].x+32;p=[[ben.x,ben.y],[c,ben.y],...p]}
+  let u=0;for(let i=1;i<p.length;i++)u+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+  const m=Math.round(u*OTEL.metre/10)*10||5,dk=Math.max(1,Math.round(m/70+(ben.oda?ben.kat*.4:0)));
+  const d='M'+p.map(a=>a.join(' ')).join('L');
+  $('rota').innerHTML=`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="7" fill="var(--halo)" stroke="var(--pink)" stroke-width="4"/>`;
+  s+=`<p>${t.dk(dk,m)}. ${ben.oda?t.asansor:''}${L(h.not)}</p>`;
+ }else s+=`<p>${ben?t.buradayiz+' ':''}${L(h.not)}</p>`;
+ $('tarif').innerHTML=s;
+}
+function sec(y,kaydir){hedef=y;cizRota();if(kaydir)git('harita')}
+function git(i){$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function otelSaati(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:OTEL.saatDilimi,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return{g:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),s:p.hour+':'+p.minute}}
+function program(){
+ const t=T[dil],o=otelSaati(),ad=['Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi','Sunday Monday Tuesday Wednesday Thursday Friday Saturday'];
+ $('gunler').innerHTML=Array.from({length:7},(_,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===gun}">${i===0?t.bugun:i===1?t.yarin:L(ad).split(' ')[(o.g+i)%7]}</button>`).join('');
+ $('liste').innerHTML=OTEL.etkinlikler.filter(e=>e.g.includes((o.g+gun)%7)).sort((a,b)=>a.s<b.s?-1:1).map(e=>{
+  const g=!gun&&e.b<=o.s,s=!gun&&e.s<=o.s&&!g,f=x=>dil==='tr'?x.replace(':','.'):x;
+  return `<div class="ev ${g?'gecti':''}"><time>${f(e.s)}</time><div><b>${L(e.ad)}</b>${s?`<em>${t.simdi}</em> `:''}<span>${L(Y[e.yer].ad)}, ${f(e.s)}–${f(e.b)}. ${L(e.not)}</span></div><button type="button" data-y="${e.yer}">${t.goster}</button></div>`}).join('')||`<p>${t.yok}</p>`;
+}
+function ciz(){
+ const t=T[dil];document.documentElement.lang=dil;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('otel').textContent=OTEL.ad;$('dil').textContent=t.diger;$('dil').lang=dil==='tr'?'en':'tr';
+ $('svg').setAttribute('aria-label',t.harita);
+ $('ag').textContent=OTEL.wifi.ag;$('sifre').textContent=OTEL.wifi.sifre;$('kopya').textContent=t.kopya;
+ $('adim').innerHTML=t.adim.map(a=>`<li>${a}</li>`).join('');
+ $('baslik').textContent=ben?(ben.oda?`${t.oda} ${ben.oda}`:L(ben.yer.ad)):t.hos;
+ $('baslik').className=ben?.oda?'no':'';
+ $('alt').textContent=ben?t.burada+(ben.oda?': '+t.kat(ben.blok,ben.kat):''):t.sor;
+ $('sec').hidden=!!ben;$('sec').setAttribute('aria-label',t.sec);
+ $('sec').innerHTML=`<option value="">${t.sec}</option><optgroup label="${t.yer}">${Object.entries(Y).map(([k,y])=>`<option value="${k}">${L(y.ad)}</option>`).join('')}</optgroup><optgroup label="${t.oda}">${tumKartlar().filter(k=>!Y[k]).map(k=>`<option>${k}</option>`).join('')}</optgroup>`;
+ $('etiket').innerHTML=Object.entries(Y).map(([k,y])=>`<g class="yer" data-y="${k}"><circle cx="${y.x}" cy="${y.y-4}" r="26" fill="transparent"/><text x="${y.x}" y="${y.y}">${L(y.ad)}</text></g>`).join('')+`<text x="60" y="${ben?.blok==='A'?(ben.y<200?250:148):196}">A Blok</text><text x="340" y="${ben?.blok==='B'?(ben.y<200?250:148):196}">B Blok</text>`.replaceAll(/([AB]) Blok/g,dil==='tr'?'$1 Blok':'Block $1');
+ $('yerler').innerHTML=Object.entries(Y).map(([k,y])=>`<button type="button" data-y="${k}">${L(y.ad)}</button>`).join('');
+ if(ben){const[x,y]=ben.oda?[ben.x,ben.y]:N[ben.yer.d];
+  $('ben').innerHTML=`<circle class="nabiz" cx="${x}" cy="${y}" r="17" fill="var(--pink)"/><path d="M${x} ${y}c-5-8-13-13-13-22a13 13 0 0 1 26 0c0 9-8 14-13 22z" fill="var(--pink)" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y-22}" r="4.5" fill="#fff"/>`}else $('ben').innerHTML='';
+ $('plan').hidden=!ben?.oda;
+ if(ben?.oda){$('katb').textContent=t.katb(ben.kat);
+  const o=i=>{const n=ben.kat*100+(ben.blok==='A'?0:8)+i+1;return`<div style="grid-area:${i%2?3:1}/${(i>>1)+2}"${i===ben.i?' class="ben" aria-current="location"':''}>${n}</div>`};
+  $('kat').innerHTML=`<div class="uc">${t.lift}</div>${[0,2,4,6].map(o).join('')}<div class="uc yangin">${t.stairs}</div><div class="kor">${t.kor}</div>${[1,3,5,7].map(o).join('')}`}
+ $('dl').innerHTML=OTEL.bilgiler.map(([a,b])=>`<dt>${L(a)}</dt><dd>${L(b)}</dd>`).join('');
+ $('tel').textContent=OTEL.telefon;$('tel').href='tel:'+OTEL.telefon.replace(/[^+\d]/g,'');
+ $('nav').innerHTML=['wifi','harita','etkinlik','bilgi'].map((i,k)=>`<button type="button" data-i="${i}">${t.nav[k]}</button>`).join('');
+ program();cizRota();
+}
+function oku(){let k='';try{k=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch{}ben=konumBul(k);hedef=null;ciz();scrollTo(0,0)}
+$('qr').innerHTML=qrSvg(wifiMetni(OTEL.wifi));
+$('dil').onclick=()=>{dil=dil==='tr'?'en':'tr';try{localStorage.setItem('otel-dil',dil)}catch{}ciz()};
+$('sec').onchange=e=>{if(e.target.value)location.hash=e.target.value};
+$('kopya').onclick=async()=>{let m;try{await navigator.clipboard.writeText(OTEL.wifi.sifre);m='oldu'}catch{m='olmadi'}$('kopya').textContent=T[dil][m];clearTimeout(kopT);kopT=setTimeout(()=>$('kopya').textContent=T[dil].kopya,2500)};
+$('yerler').onclick=e=>{const b=e.target.closest('[data-y]');if(b)sec(b.dataset.y===hedef?null:b.dataset.y)};
+$('etiket').onclick=e=>{const b=e.target.closest('[data-y]');if(b)sec(b.dataset.y)};
+$('liste').onclick=e=>{const b=e.target.closest('[data-y]');if(b)sec(b.dataset.y,true)};
+$('gunler').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gun=+b.dataset.g;program();$('gunler').children[gun].focus()}};
+$('nav').onclick=e=>{const b=e.target.closest('[data-i]');if(b)git(b.dataset.i)};
+addEventListener('hashchange',oku);document.addEventListener('visibilitychange',()=>{if(!document.hidden)program()});setInterval(()=>{if(!$('gunler').contains(document.activeElement)&&!$('liste').contains(document.activeElement))program()},60000);
+oku();
+}</script></body></html>
