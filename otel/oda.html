@@ -49,6 +49,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;t
 .kat .uc{grid-row:1/4;grid-column:1;font-size:13px;background:var(--deep);color:#fff}.kat .yangin{grid-column:6;background:light-dark(#0a7a3c,#0f8a47)}
 .kat .kor{grid-row:2;grid-column:2/6;min-height:28px;background:none;color:var(--soft);font-size:14px}
 .kat .ben{background:var(--pink);color:var(--onpink);font-size:18px}
+.dahili{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:22px}.dahili div{background:light-dark(#e7f0f0,#103540);border-radius:10px;padding:12px 6px;text-align:center;font-size:14px;line-height:1.25}.dahili b{display:block;font-size:26px;line-height:1.2;color:var(--pink)}#rehber{margin-bottom:22px;border-bottom:1px solid var(--line)}#rehber details{border-top:1px solid var(--line)}#rehber summary{min-height:52px;font-weight:600;font-size:17px;text-decoration:none;justify-content:space-between;list-style:none}#rehber summary::-webkit-details-marker{display:none}#rehber summary::after{content:'+';font-size:24px;color:var(--pink)}#rehber [open] summary::after{content:'−'}#rehber p{padding:0 0 16px;max-width:62ch}h3{margin:0 0 10px;font-size:18px}
 dl{margin:0;display:grid;grid-template-columns:1fr auto}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}dd{font-weight:700;text-align:right}
 .not{color:var(--soft);font-size:14px;margin-top:10px}.sec a{color:inherit;font-weight:700}
 footer{padding:26px 18px;color:var(--soft);font-size:14px}
@@ -80,7 +81,7 @@ section,#wifi{scroll-margin-top:8px}[hidden]{display:none!important}
 <div class="chips" id="yerler"></div><div id="tarif" aria-live="polite"></div></section>
 <section class="sec" id="etkinlik"><h2 data-t="etk"></h2><div class="chips" id="gunler"></div><div id="liste"></div></section>
 <section class="sec" id="plan"><h2 id="katb"></h2><div class="kat" id="kat"></div><p class="not" data-t="yangin"></p></section>
-<section class="sec" id="bilgi"><h2 data-t="bilgi"></h2><dl id="dl"></dl><p style="margin-top:12px"><span data-t="ara"></span> <a id="tel"></a></p></section>
+<section class="sec" id="bilgi"><h2 data-t="bilgi"></h2><h3 data-t="dahili"></h3><div class="dahili" id="dahili"></div><div id="rehber"></div><h3 data-t="saatler"></h3><dl id="dl"></dl><p style="margin-top:12px"><span data-t="ara"></span> <a id="tel"></a></p></section>
 </main>
 <footer class="wrap" data-t="ornek"></footer>
 <nav id="nav"></nav>
@@ -89,10 +90,10 @@ section,#wifi{scroll-margin-top:8px}[hidden]{display:none!important}
 const $=i=>document.getElementById(i), T={
  tr:{ag:'Wi-Fi ağı',sifre:'Şifre',kopya:'Kopyala',oldu:'Kopyalandı',olmadi:'Elle seçin',nasil:'Nasıl bağlanırım?',adim:['Şifreyi kopyalayın.','Telefonunuzda Ayarlar, Wi-Fi bölümünü açın.','Ağı seçip şifreyi yapıştırın.'],qrnot:'Başka bir telefonun kamerasıyla bu kodu okutun, ağa şifresiz bağlanır.',
   burada:'Buradasınız',oda:'Oda',hos:'Hoş geldiniz',sor:'Harita için bulunduğunuz yeri seçin.',sec:'Bulunduğunuz yer',kat:(b,k)=>`${b} Blok, ${k}. kat`,nereye:'Nereye gidiyorsunuz?',nereyeAlt:'Haritadan veya listeden bir yer seçin.',buradayiz:'Zaten buradasınız.',dk:(d,m)=>`Yaklaşık ${d} dakika, ${m} metre`,asansor:'Asansörle zemin kata inin. ',
-  etk:'Etkinlikler',bugun:'Bugün',yarin:'Yarın',simdi:'Şu an sürüyor',goster:'Yol tarifi',yok:'Bu gün için etkinlik yok.',katb:k=>`${k}. kat planı`,lift:'Asan-<br>sör',stairs:'Acil<br>çıkış',kor:'Koridor',yangin:'Yangında asansörü kullanmayın, yeşil işaretli merdivenden inin.',bilgi:'Bilmeniz gerekenler',ara:'Dışarıdan arama:',ornek:'Örnek otel. Ad, saat, şifre ve telefonlar temsilîdir.',nav:['Wi-Fi','Harita','Etkinlik','Bilgi'],diger:'English',yer:'Otel alanları',harita:'Otel haritası'},
+  etk:'Etkinlikler',bugun:'Bugün',yarin:'Yarın',simdi:'Şu an sürüyor',goster:'Yol tarifi',yok:'Bu gün için etkinlik yok.',katb:k=>`${k}. kat planı`,lift:'Asan-<br>sör',stairs:'Acil<br>çıkış',kor:'Koridor',yangin:'Yangında asansörü kullanmayın, yeşil işaretli merdivenden inin.',bilgi:'Otel rehberi',dahili:'Odadaki telefondan arayın',saatler:'Saatler',ara:'Dışarıdan arama:',ornek:'Örnek otel. Ad, saat, şifre ve telefonlar temsilîdir.',nav:['Wi-Fi','Harita','Etkinlik','Rehber'],diger:'English',yer:'Otel alanları',harita:'Otel haritası'},
  en:{ag:'Wi-Fi network',sifre:'Password',kopya:'Copy',oldu:'Copied',olmadi:'Select it',nasil:'How do I connect?',adim:['Copy the password.','Open Settings, then Wi-Fi on your phone.','Choose the network and paste the password.'],qrnot:'Scan this code with another phone’s camera to join without typing.',
   burada:'You are here',oda:'Room',hos:'Welcome',sor:'Choose where you are to use the map.',sec:'Where you are',kat:(b,k)=>`Block ${b}, floor ${k}`,nereye:'Where are you going?',nereyeAlt:'Pick a place on the map or in the list.',buradayiz:'You are already here.',dk:(d,m)=>`About ${d} min, ${m} metres`,asansor:'Take the lift to the ground floor. ',
-  etk:'Activities',bugun:'Today',yarin:'Tomorrow',simdi:'On now',goster:'Directions',yok:'No activities on this day.',katb:k=>`Floor ${k} plan`,lift:'Lift',stairs:'Fire<br>exit',kor:'Corridor',yangin:'In a fire do not use the lift. Take the stairs marked in green.',bilgi:'Good to know',ara:'From outside the hotel:',ornek:'Sample hotel. Names, times, password and phone numbers are illustrative.',nav:['Wi-Fi','Map','Activities','Info'],diger:'Türkçe',yer:'Hotel areas',harita:'Hotel map'}};
+  etk:'Activities',bugun:'Today',yarin:'Tomorrow',simdi:'On now',goster:'Directions',yok:'No activities on this day.',katb:k=>`Floor ${k} plan`,lift:'Lift',stairs:'Fire<br>exit',kor:'Corridor',yangin:'In a fire do not use the lift. Take the stairs marked in green.',bilgi:'Hotel guide',dahili:'Call from your room phone',saatler:'Times',ara:'From outside the hotel:',ornek:'Sample hotel. Names, times, password and phone numbers are illustrative.',nav:['Wi-Fi','Map','Activities','Guide'],diger:'Türkçe',yer:'Hotel areas',harita:'Hotel map'}};
 let dil; try{dil=localStorage.getItem('otel-dil')}catch{}
 if(!T[dil]) dil=/^tr/i.test(navigator.language)?'tr':'en';
 let ben=null, hedef=null, gun=0, kopT;
@@ -158,6 +159,8 @@ function ciz(){
  if(ben?.oda){$('katb').textContent=t.katb(ben.kat);
   const o=i=>{const n=ben.kat*100+(ben.blok==='A'?0:8)+i+1;return`<div style="grid-area:${i%2?3:1}/${(i>>1)+2}"${i===ben.i?' class="ben" aria-current="location"':''}>${n}</div>`};
   $('kat').innerHTML=`<div class="uc">${t.lift}</div>${[0,2,4,6].map(o).join('')}<div class="uc yangin">${t.stairs}</div><div class="kor">${t.kor}</div>${[1,3,5,7].map(o).join('')}`}
+ $('dahili').innerHTML=OTEL.dahili.map(([a,n])=>`<div><b>${n}</b>${L(a)}</div>`).join('');
+ $('rehber').innerHTML=OTEL.rehber.map(([a,b])=>`<details><summary>${L(a)}</summary><p>${L(b)}</p></details>`).join('');
  $('dl').innerHTML=OTEL.bilgiler.map(([a,b])=>`<dt>${L(a)}</dt><dd>${L(b)}</dd>`).join('');
  $('tel').textContent=OTEL.telefon;$('tel').href='tel:'+OTEL.telefon.replace(/[^+\d]/g,'');
  $('nav').innerHTML=['wifi','harita','etkinlik','bilgi'].map((i,k)=>`<button type="button" data-i="${i}">${t.nav[k]}</button>`).join('');

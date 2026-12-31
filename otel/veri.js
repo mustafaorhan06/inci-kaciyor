@@ -56,9 +56,28 @@ const OTEL = {
     [['Kahvaltı', 'Breakfast'], ['07.30–10.30', '07:30–10:30']],
     [['Akşam yemeği', 'Dinner'], ['19.00–21.30', '19:00–21:30']],
     [['Odadan çıkış', 'Check-out'], ['12.00', '12:00']],
-    [['Resepsiyon', 'Reception'], ['Odadan 0', 'Dial 0 from your room']],
-    [['Oda servisi', 'Room service'], ['Odadan 5', 'Dial 5 from your room']],
-    [['Acil durum', 'Emergency'], ['112', '112']],
+  ],
+
+  // Odadaki telefondan aranan numaralar
+  dahili: [
+    [['Resepsiyon', 'Reception'], '0'],
+    [['Oda servisi', 'Room service'], '5'],
+    [['Kat hizmetleri', 'Housekeeping'], '6'],
+    [['Teknik servis', 'Maintenance'], '7'],
+    [['Spa', 'Spa'], '8'],
+    [['Acil durum', 'Emergency'], '112'],
+  ],
+
+  // Otel rehberi: [başlık, açıklama]
+  rehber: [
+    [['Çamaşır ve ütü', 'Laundry and ironing'], ['Çamaşırları dolaptaki torbaya koyun, formu doldurun ve 6’yı arayın. 10.00’dan önce verilenler aynı gün 19.00’da odanıza gelir. Fiyat listesi torbanın içindedir.', 'Put your laundry in the bag in the wardrobe, fill in the form and dial 6. Items handed in before 10:00 are returned to your room at 19:00 the same day. The price list is inside the bag.']],
+    [['Oda temizliği ve havlu', 'Cleaning and towels'], ['Odalar 09.00–15.00 arasında temizlenir. Değişmesini istediğiniz havluları yere bırakın. Ek havlu veya yastık için 6’yı arayın.', 'Rooms are cleaned between 09:00 and 15:00. Leave towels you want changed on the floor. For extra towels or pillows, dial 6.']],
+    [['Klima', 'Air conditioning'], ['Klima oda kartı yuvadayken çalışır, balkon kapısı açılınca durur. Çalışmazsa 7’yi arayın.', 'The air conditioning runs while your key card is in the slot and stops when the balcony door is open. If it does not work, dial 7.']],
+    [['Kasa', 'Safe'], ['Kasa dolabın içindedir. Kapağı açıkken 4 haneli şifrenizi girip kilit tuşuna basın. Şifreyi unutursanız 0’ı arayın.', 'The safe is in the wardrobe. With the door open, enter a 4-digit code and press lock. If you forget the code, dial 0.']],
+    [['Minibar', 'Minibar'], ['Su ücretsizdir ve her gün yenilenir. Diğer ürünler oda hesabınıza yazılır.', 'Water is free and refilled daily. Other items are charged to your room.']],
+    [['Plaj havlusu', 'Beach towels'], ['Havlunuzu plaj görevlisinden oda numaranızla alın, akşam aynı yere bırakın.', 'Collect a towel from the beach attendant with your room number and return it there in the evening.']],
+    [['Geç çıkış ve bavul', 'Late check-out and luggage'], ['Geç çıkış için bir gün önceden resepsiyona sorun. Çıkıştan sonra bavulunuzu lobide ücretsiz bırakabilirsiniz.', 'Ask reception a day ahead about late check-out. After check-out you can leave your luggage in the lobby free of charge.']],
+    [['Transfer ve taksi', 'Transfers and taxis'], ['Havalimanı transferini en az 12 saat önceden resepsiyona bildirin. Taksi için 0’ı arayın.', 'Book airport transfers at reception at least 12 hours ahead. For a taxi, dial 0.']],
   ],
 };
 
